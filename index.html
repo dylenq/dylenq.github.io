@@ -109,7 +109,7 @@
       </div>
       <dl class="facts">
         <div><dt>GitHub</dt><dd><a href="https://github.com/dylenq">github.com/dylenq</a></dd></div>
-        <div><dt>Releases</dt><dd>EQ 0.6.0 · capture-stream 0.3.0 · Cafe Manager 1.0 · JA11 EQ 1.0</dd></div>
+        <div><dt>Releases</dt><dd>EQ for macOS 0.7.1 · EQ for Android 0.3.0 · capture-stream 0.3.0 · Cafe Manager 1.1.3 · JA11 EQ 1.0</dd></div>
         <div><dt>Platforms</dt><dd>Linux · Windows · macOS · Android · Web</dd></div>
         <div><dt>Home server</dt><dd>Ubuntu Server, 25+ containers</dd></div>
         <div><dt>Languages</dt><dd>English and Sinhala, fluent in both</dd></div>
@@ -160,12 +160,13 @@
           </figure>
           <div class="plate-body">
             <h3>Self-hosted home server</h3>
-            <p>An Ubuntu Server box running 25+ containers with Docker Compose and Portainer, including test deployments of my clients' websites. A fully automated media pipeline takes a request through download and subtitle fixing into the Jellyfin library. Pi-hole filters DNS for the whole network, Nginx Proxy Manager serves internal apps on public domains with SSL, and Tailscale connects it all. I also tracked down and closed an IPv6 DNS leak through the router's RADVD and DHCPv6 settings.</p>
+            <p>An Ubuntu Server box running 25+ containers with Docker Compose and Portainer, including test deployments of my clients' websites. A fully automated media pipeline takes a request through download and subtitle fixing into the Jellyfin library. Pi-hole filters DNS for the whole network, Nginx Proxy Manager serves internal apps on public domains with SSL, and Tailscale connects it all. A GitHub Actions watchdog checks the public sites from outside every five minutes and pushes an alert when one goes down or comes back. I also tracked down and closed an IPv6 DNS leak through the router's RADVD and DHCPv6 settings.</p>
             <ul class="tags"><li>Ubuntu Server 24.04</li><li>Docker Compose</li><li>Pi-hole</li><li>Nginx Proxy Manager</li><li>Tailscale</li><li>Windows services</li><li>Home Assistant</li><li>ESPHome</li></ul>
+            <p class="links"><a href="https://github.com/dylenq/yeetserver-watchdog">Watchdog repository</a></p>
           </div>
         </article>
 
-        <article class="plate" data-cat="native">
+        <article class="plate" data-repo="dylenq/cafe-manager" data-cat="native">
           <figure class="frame">
             <svg class="diagram" viewBox="0 0 640 360" role="img" aria-label="Diagram: the Cafe Manager server, a Windows service, connects to the front desk browser, gaming PCs with lock agents, Samsung TVs and a receipt printer">
               <g font-family="Geist Mono, monospace" stroke-width="2">
@@ -180,9 +181,9 @@
           </figure>
           <div class="plate-body">
             <h3>Cafe Manager</h3>
-            <p>Management software for a small gaming cafe that runs on one server in the cafe, with no internet needed. Staff start timed sessions from a browser; a lock agent on each Windows PC unlocks for the session and locks again when time runs out, and Samsung TVs power off at expiry. POS with receipts, customer balances, reports, nightly backups and PowerShell installers. Released as v1.0; not yet in use at a cafe.</p>
+            <p>Management software for a small gaming cafe that runs on one server in the cafe, with no internet needed. Staff start timed sessions from a browser; a lock agent on each Windows PC unlocks for the session and locks again when time runs out, and Samsung TVs power off at expiry. POS with receipts, members and prepaid time, reports, nightly backups and double-click installers. In use at a gaming cafe since December 2026, running its gaming PCs and five console TVs.</p>
             <ul class="tags"><li>C#</li><li>.NET 10</li><li>ASP.NET Core / Blazor</li><li>WPF</li><li>SignalR</li><li>SQLite</li><li>PowerShell</li></ul>
-            <p class="status">source private</p>
+            <p class="links"><a href="https://github.com/dylenq/cafe-manager">Repository</a><a data-release href="https://github.com/dylenq/cafe-manager/releases/latest">v1.1.3</a></p>
           </div>
         </article>
       </div>
@@ -258,8 +259,9 @@
           <p class="kind">source private</p>
           <div class="entry-main">
             <h3>Bhasha (භාෂා)</h3>
-            <p>A Duolingo-style app with two courses: English for Sinhala speakers, with the interface in Sinhala, and spoken Sinhala for English speakers, with romanization under the script. Works fully offline and keeps progress on the device.</p>
+            <p>A Duolingo-style app with two courses: English for Sinhala speakers, with the interface in Sinhala, and spoken Sinhala for English speakers, with romanization under the script. Accounts, progress and course content come from its own API, and release builds are published for Android and iPhone.</p>
             <ul class="tags"><li>Expo</li><li>React Native</li><li>TypeScript</li><li>Expo Router</li></ul>
+            <p class="links"><a href="https://github.com/dylenq/bhasha-releases">Releases</a></p>
           </div>
           <figure class="thumb thumb-phone">
             <picture>
@@ -290,13 +292,13 @@
           <div class="plate-body">
             <div class="plate-text">
               <h3><img class="app-icon" src="assets/eq-macos-icon.png" alt="">EQ for macOS</h3>
-              <p>A free system-wide parametric equalizer for every sound your Mac plays. No audio driver, no kernel extension, no account. Drag points on a frequency-response curve and hear the change at once, run a frequency sweep to find where your speakers ring, and compare settings with a volume-matched A/B.</p>
-              <ul class="tags"><li>Rust</li><li>egui</li><li>Core Audio process taps</li><li>DSP</li><li>CodeQL</li><li>Apple silicon</li></ul>
+              <p>A free system-wide parametric equalizer for every sound your Mac plays. No audio driver, no kernel extension, no account. Drag points on a frequency-response curve and hear the change at once, import AutoEq and Equalizer APO headphone presets, mark the peaks a frequency sweep reveals, and compare settings with a volume-matched A/B. Each output device keeps its own curve, and it installs with Homebrew.</p>
+              <ul class="tags"><li>Rust</li><li>egui</li><li>Core Audio process taps</li><li>DSP</li><li>CodeQL</li><li>Homebrew cask</li><li>Apple silicon and Intel</li></ul>
             </div>
             <div class="plate-side">
               <dl class="spec">
-                <div><dt>Latest</dt><dd><a data-release href="https://github.com/dylenq/macos-parametric-eq/releases/latest">v0.6.0</a></dd></div>
-                <div><dt>Stars</dt><dd data-stars>2</dd></div>
+                <div><dt>Latest</dt><dd><a data-release href="https://github.com/dylenq/macos-parametric-eq/releases/latest">v0.7.1</a></dd></div>
+                <div><dt>Stars</dt><dd data-stars>25</dd></div>
                 <div><dt>Runs on</dt><dd>macOS 14.2+</dd></div>
               </dl>
               <p class="links"><a href="https://github.com/dylenq/macos-parametric-eq">Repository</a><a href="https://dylenq.github.io/macos-parametric-eq/">Website</a></p>
@@ -333,12 +335,13 @@
           <div class="plate-body">
             <div class="plate-text">
               <h3><img class="app-icon" src="assets/eq-android-icon.png" alt="">EQ for Android</h3>
-              <p>A system-wide equalizer for other apps' audio on a stock phone, no root. Graphic mode with up to 31 bands or parametric mode with up to 16, plus a preamp, a limiter, undo and a bypass switch in the notification.</p>
+              <p>A system-wide equalizer for other apps' audio on a stock phone, no root. Graphic mode with up to 31 bands or parametric mode with up to 16, plus named presets, bass, treble and balance controls, a preamp, a limiter, undo and a bypass switch in the notification.</p>
               <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Rust core</li><li>DynamicsProcessing</li><li>Android 9+</li></ul>
             </div>
             <div class="plate-side">
               <dl class="spec">
-                <div><dt>Stars</dt><dd data-stars>0</dd></div>
+                <div><dt>Latest</dt><dd><a data-release href="https://github.com/dylenq/android-parametric-eq/releases/latest">v0.3.0</a></dd></div>
+                <div><dt>Stars</dt><dd data-stars>4</dd></div>
                 <div><dt>Builds</dt><dd>arm64 · armv7 · x86_64</dd></div>
               </dl>
               <p class="links"><a href="https://github.com/dylenq/android-parametric-eq">Repository</a></p>
@@ -369,7 +372,7 @@
             <div class="plate-side">
               <dl class="spec">
                 <div><dt>Latest</dt><dd><a data-release href="https://github.com/dylenq/ja11-eq/releases/latest">v1.0.0</a></dd></div>
-                <div><dt>Stars</dt><dd data-stars>0</dd></div>
+                <div><dt>Stars</dt><dd data-stars>1</dd></div>
                 <div><dt>Safety</dt><dd>Backs up the original preset before the first write</dd></div>
               </dl>
               <p class="links"><a href="https://github.com/dylenq/ja11-eq">Repository</a></p>
