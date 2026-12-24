@@ -1,9 +1,7 @@
 (function () {
   "use strict";
 
-  var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var darkMq = window.matchMedia("(prefers-color-scheme: dark)");
   var setFilter = null; // set by the work filter, used by the palette
 
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
@@ -35,30 +33,6 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1800);
   }
-
-  /* ---------- Theme ---------- */
-  var toggle = $("#theme-toggle");
-  function currentTheme() {
-    var set = root.getAttribute("data-theme");
-    if (set) return set;
-    return darkMq.matches ? "dark" : "light";
-  }
-  /* <picture> sources follow the OS by default; point them at the chosen theme instead. */
-  function syncThemedImages() {
-    var dark = currentTheme() === "dark";
-    $$("picture source[media]").forEach(function (s) { s.media = dark ? "all" : "not all"; });
-  }
-  function setTheme(next) {
-    swap(function () {
-      root.setAttribute("data-theme", next);
-      syncThemedImages();
-    });
-    try { localStorage.setItem("theme", next); } catch (e) {}
-  }
-  function toggleTheme() { setTheme(currentTheme() === "dark" ? "light" : "dark"); }
-  syncThemedImages();
-  if (darkMq.addEventListener) darkMq.addEventListener("change", syncThemedImages);
-  if (toggle) toggle.addEventListener("click", toggleTheme);
 
   /* ---------- Copy email ---------- */
   var copyBtn = $("#copy-email");
@@ -411,15 +385,10 @@
     var at = 0;
     var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
 
-    function themedSrc(im) {
-      var pic = im.parentNode && im.parentNode.tagName === "PICTURE" ? im.parentNode : null;
-      var source = pic ? $("source", pic) : null;
-      return source && currentTheme() === "dark" ? source.getAttribute("srcset") : im.getAttribute("src");
-    }
     function show(i) {
       at = (i + shots.length) % shots.length;
       var shot = shots[at];
-      img.src = themedSrc(shot);
+      img.src = shot.getAttribute("src");
       img.alt = shot.alt;
       caption.textContent = shot.alt;
       count.textContent = (at + 1) + " / " + shots.length;
@@ -516,7 +485,6 @@
     });
     var cv = $("a[download]");
     items.push(
-      { group: "Actions", label: function () { return "Switch to " + (currentTheme() === "dark" ? "light" : "dark") + " theme"; }, keys: "appearance mode dark light", run: toggleTheme },
       { group: "Actions", label: "Copy email address", keys: "contact mail", run: function () { copyEmail(); } },
       { group: "Actions", label: "Email me", keys: "contact mail", run: function () { window.location.href = "mailto:" + emailEl.textContent.trim(); } },
       { group: "Actions", label: "Download CV", keys: "resume pdf", run: function () { if (cv) cv.click(); } },

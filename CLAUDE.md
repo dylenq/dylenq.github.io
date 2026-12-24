@@ -14,7 +14,7 @@ Single-page portfolio: `index.html`, `css/style.css`, `js/main.js`. No framework
 
 ## Design
 - Flat hairline surfaces, mono labels, one phosphor-green accent (`--accent`), 6px radius. This overrides any generic glass/blur default: blur is used only on the two modal scrims.
-- Tokens live in `:root` in `style.css`. The dark palette is declared twice (media query and `[data-theme="dark"]`); change both.
+- Light mode only, by the owner's choice (2026-12-24): no dark palette, no theme switch, `color-scheme: only light`. Tokens live in `:root` in `style.css`.
 - Icons are inline Lucide SVG paths (stroke 2, round caps). No emoji, no icon font.
 
 ## Motion rules
@@ -32,4 +32,4 @@ Single-page portfolio: `index.html`, `css/style.css`, `js/main.js`. No framework
 - Modals are native `<dialog class="modal">`; the dialog element itself is the scrim, so clicks on it close.
 
 ## Testing
-- No test suite. Check changes in a browser at 1440px and 375px, in both themes, with reduced motion, and with JS disabled.
+- No test suite. Check changes in a browser at 1440px and 375px, with the system in light and dark (it must stay light), with reduced motion, and with JS disabled.

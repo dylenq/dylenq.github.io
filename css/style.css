@@ -23,37 +23,7 @@
   --radius: 6px;
   --gap-section: clamp(4rem, 8vw, 6.5rem);
   --rail: 14.5rem;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d0f0e;
-    --surface: #141816;
-    --surface-2: #1b201d;
-    --fg: #e7eae6;
-    --muted: #98a29b;
-    --line: #272c29;
-    --accent: #5ee29a;
-    --accent-ink: #86f0b5;
-    --accent-soft: rgba(94, 226, 154, 0.14);
-    --grid: rgba(231, 234, 230, 0.09);
-  --scrim: rgba(13, 15, 14, 0.86);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0d0f0e;
-  --surface: #141816;
-  --surface-2: #1b201d;
-  --fg: #e7eae6;
-  --muted: #98a29b;
-  --line: #272c29;
-  --accent: #5ee29a;
-  --accent-ink: #86f0b5;
-  --accent-soft: rgba(94, 226, 154, 0.14);
-  --grid: rgba(231, 234, 230, 0.09);
-  --scrim: rgba(13, 15, 14, 0.86);
-  color-scheme: dark;
+  color-scheme: only light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -109,7 +79,7 @@ main { min-width: 0; }
 .brand:hover { color: var(--fg); }
 .role { margin-top: 0.25rem; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
 .rail-tools { display: flex; gap: 0.5rem; flex: none; }
-.theme-toggle, .icon-btn {
+.icon-btn {
   flex: none;
   width: 2.1rem; height: 2.1rem;
   display: grid; place-items: center;
@@ -119,18 +89,10 @@ main { min-width: 0; }
   color: var(--fg);
   cursor: pointer;
 }
-.theme-toggle, .icon-btn { transition: border-color var(--dur-1), transform var(--dur-1) var(--ease); }
-.theme-toggle:hover, .icon-btn:hover { border-color: var(--accent); }
-.theme-toggle:active, .icon-btn:active { transform: scale(0.94); }
-.theme-toggle svg, .icon-btn svg { width: 1rem; height: 1rem; grid-area: 1 / 1; }
-.theme-toggle svg { transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease); }
-.theme-toggle .moon { opacity: 0; transform: rotate(-70deg) scale(0.6); }
-:root[data-theme="dark"] .theme-toggle .sun { opacity: 0; transform: rotate(70deg) scale(0.6); }
-:root[data-theme="dark"] .theme-toggle .moon { opacity: 1; transform: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .sun { opacity: 0; transform: rotate(70deg) scale(0.6); }
-  :root:not([data-theme="light"]) .theme-toggle .moon { opacity: 1; transform: none; }
-}
+.icon-btn { transition: border-color var(--dur-1), transform var(--dur-1) var(--ease); }
+.icon-btn:hover { border-color: var(--accent); }
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn svg { width: 1rem; height: 1rem; grid-area: 1 / 1; }
 .index ul { display: grid; gap: 0.1rem; position: relative; }
 .index a {
   display: flex; align-items: center; gap: 0.6rem;
@@ -426,7 +388,7 @@ kbd { font: 0.7rem/1.4 var(--font-mono); padding: 0.05rem 0.35rem; border: 1px s
 .toast { position: fixed; left: 50%; bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)); z-index: 20; padding: 0.55rem 0.9rem; border-radius: var(--radius); background: var(--fg); color: var(--bg); font: 0.8rem/1.3 var(--font-mono); opacity: 0; transform: translate(-50%, 8px); pointer-events: none; transition: opacity var(--dur-1), transform var(--dur-2) var(--ease); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-/* Modals: the dialog itself is the blurred scrim, so theme tokens apply to it */
+/* Modals: the dialog itself is the blurred scrim, so the colour tokens apply to it */
 dialog.modal { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; background: var(--scrim); color: var(--fg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; transition: opacity var(--dur-2) var(--ease); transition: opacity var(--dur-2) var(--ease), display var(--dur-2) allow-discrete, overlay var(--dur-2) allow-discrete; }
 dialog.modal::backdrop { background: transparent; }
 dialog.modal[open] { opacity: 1; }
@@ -460,7 +422,7 @@ dialog.modal[open] { opacity: 1; }
 .lightbox .icon-btn { background: var(--surface); }
 
 @media (pointer: coarse) {
-  .theme-toggle, .icon-btn { width: 2.75rem; height: 2.75rem; }
+  .icon-btn { width: 2.75rem; height: 2.75rem; }
   .chip { min-height: 2.5rem; padding-inline: 0.9rem; }
   .svc button { padding-block: 0.35rem; }
 }
