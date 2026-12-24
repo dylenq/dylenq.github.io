@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dylenq.github.io/sitemap.xml
+Sitemap: https://dylenq.github.io/macos-parametric-eq/sitemap.xml
+Sitemap: https://dylenq.github.io/paraband/sitemap.xml
+Sitemap: https://dylenq.github.io/capture-stream/sitemap.xml

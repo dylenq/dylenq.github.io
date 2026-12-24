@@ -7,6 +7,11 @@ Single-page portfolio: `index.html`, `css/style.css`, `js/main.js`. No framework
 - Deploy: GitHub Pages serves the root of `main` as-is (`.nojekyll`). Pushing `main` publishes.
 - `cv/` is a separate, untracked toolchain that builds the CV; the served copy is `assets/Dylen_Demian_Quyn_CV.pdf`.
 
+## Search
+- This repo is the root of dylenq.github.io, so its `robots.txt` is the only one crawlers read for every project site. `sitemap.xml` is an index of `sitemap-portfolio.xml` and each project's own sitemap; a new project site goes in both files.
+- Google may use the `WebSite` name in the JSON-LD for all sites on this domain. It is "dylenq" on purpose, not the full name.
+- `assets/social.png` is the 1200x630 share image. The app list exists in the cards and in the JSON-LD; change both.
+
 ## Design
 - Flat hairline surfaces, mono labels, one phosphor-green accent (`--accent`), 6px radius. This overrides any generic glass/blur default: blur is used only on the two modal scrims.
 - Tokens live in `:root` in `style.css`. The dark palette is declared twice (media query and `[data-theme="dark"]`); change both.
